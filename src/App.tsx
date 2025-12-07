@@ -1,9 +1,27 @@
-import "./App.css";
+import {
+	About,
+	Contact,
+	Footer,
+	Hero,
+	Navbar,
+	Projects,
+	Skills,
+	Stack,
+} from "@/components/sections";
 
 function App() {
 	return (
-		<div>
-			<p> Hello, world! </p>
+		<div className="min-h-screen bg-background text-foreground antialiased">
+			<Navbar />
+			<main>
+				<Hero />
+				<About />
+				<Skills />
+				<Stack />
+				<Projects />
+				<Contact />
+			</main>
+			<Footer />
 		</div>
 	);
 }
