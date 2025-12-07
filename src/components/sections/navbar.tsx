@@ -47,7 +47,7 @@ export function Navbar() {
 					: "bg-transparent",
 			)}
 		>
-			<nav className="container mx-auto px-4 sm:px-6 lg:px-8 bg-card">
+			<nav className="container mx-auto px-4 sm:px-6 lg:px-8 bg-background">
 				<div className="flex h-16 items-center justify-between">
 					<motion.a
 						href="#"

@@ -102,8 +102,8 @@ export function Projects() {
 				<FadeIn delay={0.2}>
 					<div className="space-y-6">
 						<div className="flex items-center gap-3">
-							<div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center">
-								<Sparkles className="h-5 w-5 text-green-500" />
+							<div className="w-10 h-10 rounded-lg  flex items-center justify-center">
+								<Sparkles className="h-5 w-5 " />
 							</div>
 							<div>
 								<h3 className="text-xl font-semibold">Personal Projects</h3>
@@ -123,10 +123,10 @@ export function Projects() {
 										whileHover={{ y: -4 }}
 										transition={{ duration: 0.2 }}
 									>
-										<Card className="h-full bg-card/50 backdrop-blur-sm border-border/50 hover:border-green-500/30 transition-all group">
+										<Card className="h-full bg-card/50 backdrop-blur-sm border-border/50  transition-all group">
 											<CardHeader className="pb-3">
 												<div className="flex items-center justify-between">
-													<CardTitle className="text-base group-hover:text-green-400 transition-colors">
+													<CardTitle className="text-base  transition-colors">
 														{project.title}
 													</CardTitle>
 													<div className="flex items-center gap-2">
@@ -138,9 +138,9 @@ export function Projects() {
 																href={project.link}
 																target="_blank"
 																rel="noopener noreferrer"
-																className="p-1.5 rounded-md bg-green-500/10 hover:bg-green-500/20 transition-colors"
+																className="p-1.5 rounded-md  transition-colors"
 															>
-																<ExternalLink className="h-3.5 w-3.5 text-green-500" />
+																<ExternalLink className="h-3.5 w-3.5 " />
 															</a>
 														)}
 													</div>
@@ -155,7 +155,7 @@ export function Projects() {
 														<Badge
 															key={tech}
 															variant="secondary"
-															className="text-[10px] bg-green-500/10 text-green-400 border-green-500/20"
+															className="text-[10px] "
 														>
 															{tech}
 														</Badge>

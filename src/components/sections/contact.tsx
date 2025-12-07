@@ -102,7 +102,15 @@ export function Contact() {
 					<FadeIn direction="right">
 						<Card className="bg-card/50 backdrop-blur-sm border-border/50">
 							<CardContent className="p-6">
-								<form onSubmit={handleSubmit} className="space-y-4">
+								<form
+									onSubmit={handleSubmit}
+									className="space-y-4"
+									name="contact"
+									method="POST"
+									data-netlify="true"
+									data-netlify-honeypot="bot-field"
+									action="/success"
+								>
 									<div className="grid grid-cols-2 gap-3">
 										<div className="space-y-1.5">
 											<label htmlFor="name" className="text-xs font-medium">
@@ -111,7 +119,7 @@ export function Contact() {
 											<Input
 												id="name"
 												name="name"
-												placeholder="John Doe"
+												placeholder="Name"
 												required
 												className="bg-background/50"
 											/>
@@ -124,7 +132,7 @@ export function Contact() {
 												id="email"
 												name="email"
 												type="email"
-												placeholder="john@example.com"
+												placeholder="user@email.it"
 												required
 												className="bg-background/50"
 											/>
