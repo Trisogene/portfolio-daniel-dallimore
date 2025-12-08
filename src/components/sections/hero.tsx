@@ -29,14 +29,69 @@ export function Hero() {
 
 	return (
 		<section className="relative min-h-screen flex items-center overflow-hidden bg-background">
-			{/* Animated grid background */}
+			{/* Animated gradient background */}
 			<div className="absolute inset-0 overflow-hidden">
 				{/* Grid pattern */}
 				<div
-					className="absolute inset-0 opacity-[0.15]"
+					className="absolute inset-0 opacity-[0.08]"
 					style={{
-						backgroundImage: `linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)`,
-						backgroundSize: "40px 40px",
+						backgroundImage: `linear-gradient(rgba(100,240,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(200,100,255,0.1) 1px, transparent 1px)`,
+						backgroundSize: "50px 50px",
+					}}
+				/>
+
+				{/* Vibrant gradient orbs */}
+				<motion.div
+					className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full blur-[100px]"
+					style={{
+						background:
+							"radial-gradient(circle, rgba(100,240,255,0.25) 0%, transparent 70%)",
+					}}
+					animate={{
+						scale: [1, 1.3, 1],
+						opacity: [0.4, 0.7, 0.4],
+						x: [0, 50, 0],
+						y: [0, -30, 0],
+					}}
+					transition={{
+						duration: 15,
+						repeat: Number.POSITIVE_INFINITY,
+						ease: "easeInOut",
+					}}
+				/>
+				<motion.div
+					className="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full blur-[100px]"
+					style={{
+						background:
+							"radial-gradient(circle, rgba(200,100,255,0.3) 0%, transparent 70%)",
+					}}
+					animate={{
+						scale: [1.2, 1, 1.2],
+						opacity: [0.5, 0.8, 0.5],
+						x: [0, -30, 0],
+						y: [0, 40, 0],
+					}}
+					transition={{
+						duration: 12,
+						repeat: Number.POSITIVE_INFINITY,
+						ease: "easeInOut",
+					}}
+				/>
+				<motion.div
+					className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full blur-[120px]"
+					style={{
+						background:
+							"radial-gradient(circle, rgba(255,100,200,0.2) 0%, transparent 70%)",
+					}}
+					animate={{
+						scale: [1, 1.4, 1],
+						rotate: [0, 180, 360],
+						opacity: [0.3, 0.6, 0.3],
+					}}
+					transition={{
+						duration: 20,
+						repeat: Number.POSITIVE_INFINITY,
+						ease: "easeInOut",
 					}}
 				/>
 			</div>
@@ -51,16 +106,21 @@ export function Hero() {
 							transition={{ duration: 0.5 }}
 							className="flex items-center gap-2 mb-6"
 						></motion.div>
-
 						<motion.h1
-							className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 text-center "
+							className="min-h-24 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-4 text-center"
 							initial={{ opacity: 0, y: 20 }}
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ duration: 0.5, delay: 0.1 }}
+							style={{
+								background:
+									"linear-gradient(135deg, #64F0FF 0%, #C864FF 50%, #FF64C8 100%)",
+								WebkitBackgroundClip: "text",
+								WebkitTextFillColor: "transparent",
+								backgroundClip: "text",
+							}}
 						>
 							{personalInfo.title}
-						</motion.h1>
-
+						</motion.h1>{" "}
 						<motion.p
 							className="text-xl sm:text-2xl lg:text-3xl text-muted-foreground mb-6 font-light  text-center "
 							initial={{ opacity: 0, y: 20 }}
@@ -70,7 +130,6 @@ export function Hero() {
 						>
 							{personalInfo.tagline}
 						</motion.p>
-
 						<motion.p
 							className="text-muted-foreground max-w-xl mb-8 text-base lg:text-lg  text-center  min-w-full"
 							initial={{ opacity: 0, y: 20 }}
@@ -79,7 +138,6 @@ export function Hero() {
 						>
 							{personalInfo.bio}
 						</motion.p>
-
 						<motion.div
 							className="flex flex-wrap gap-3 mb-8  text-center  justify-center"
 							initial={{ opacity: 0, y: 20 }}
@@ -97,35 +155,43 @@ export function Hero() {
 								</a>
 							</Button>
 						</motion.div>
-
 						<motion.div
 							className="flex items-center gap-4 justify-center"
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							transition={{ duration: 0.5, delay: 0.5 }}
 						>
-							<a
+							<motion.a
 								href={personalInfo.social.github}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="p-2.5 rounded-lg bg-secondary/50 hover:bg-secondary border border-border/50 transition-all hover:scale-105"
+								className="p-2.5 rounded-lg bg-primary/10 hover:bg-primary border border-primary/30 hover:border-primary transition-all group relative overflow-hidden"
+								whileHover={{ scale: 1.1, rotate: 5 }}
+								whileTap={{ scale: 0.95 }}
 							>
-								<Github className="h-5 w-5" />
-							</a>
-							<a
+								<div className="absolute inset-0 bg-linear-to-br from-primary/0 via-primary/50 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+								<Github className="h-5 w-5 relative z-10 group-hover:text-primary-foreground transition-colors" />
+							</motion.a>
+							<motion.a
 								href={personalInfo.social.linkedin}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="p-2.5 rounded-lg bg-secondary/50 hover:bg-secondary border border-border/50 transition-all hover:scale-105"
+								className="p-2.5 rounded-lg bg-secondary/10 hover:bg-secondary border border-secondary/30 hover:border-secondary transition-all group relative overflow-hidden"
+								whileHover={{ scale: 1.1, rotate: -5 }}
+								whileTap={{ scale: 0.95 }}
 							>
-								<Linkedin className="h-5 w-5" />
-							</a>
-							<a
+								<div className="absolute inset-0 bg-linear-to-br from-secondary/0 via-secondary/50 to-secondary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+								<Linkedin className="h-5 w-5 relative z-10 group-hover:text-primary-foreground transition-colors" />
+							</motion.a>
+							<motion.a
 								href={`mailto:${personalInfo.email}`}
-								className="p-2.5 rounded-lg bg-secondary/50 hover:bg-secondary border border-border/50 transition-all hover:scale-105"
+								className="p-2.5 rounded-lg bg-accent/10 hover:bg-accent border border-accent/30 hover:border-accent transition-all group relative overflow-hidden"
+								whileHover={{ scale: 1.1, rotate: 5 }}
+								whileTap={{ scale: 0.95 }}
 							>
-								<Mail className="h-5 w-5" />
-							</a>
+								<div className="absolute inset-0 bg-linear-to-br from-accent/0 via-accent/50 to-accent/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+								<Mail className="h-5 w-5 relative z-10 group-hover:text-text-foreground transition-colors" />
+							</motion.a>
 						</motion.div>
 					</div>
 
@@ -150,11 +216,11 @@ export function Hero() {
 								}}
 							/>
 							{/* Image container */}
-							<div className="relative w-60 h-60 sm:w-80 sm:h-80 lg:w-96 lg:h-96  overflow-hidden rounded-4xl ">
+							<div className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80  overflow-hidden rounded-4xl ">
 								<img
 									src={personalInfo.profileImage}
 									alt={personalInfo.name}
-									className="w-full h-full object-cover"
+									className="w-full h-full object-cover rounded-full border-8 border-primary "
 								/>
 							</div>
 						</div>

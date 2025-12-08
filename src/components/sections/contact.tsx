@@ -47,13 +47,14 @@ export function Contact() {
 							<div className="space-y-3">
 								<motion.a
 									href={`mailto:${personalInfo.email}`}
-									className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50 hover:border-primary/30 transition-all group"
-									whileHover={{ x: 4 }}
+									className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-primary/30 hover:border-primary transition-all group relative overflow-hidden"
+									whileHover={{ x: 6 }}
 								>
-									<div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+									<div className="absolute inset-0 bg-linear-to-r from-primary/0 via-primary/10 to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+									<div className="w-10 h-10 rounded-lg bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center relative z-10">
 										<Mail className="h-5 w-5 text-primary" />
 									</div>
-									<div>
+									<div className="relative z-10">
 										<p className="font-medium text-sm">Email</p>
 										<p className="text-xs text-muted-foreground">
 											{personalInfo.email}
@@ -62,13 +63,14 @@ export function Contact() {
 								</motion.a>
 
 								<motion.div
-									className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-border/50"
-									whileHover={{ x: 4 }}
+									className="flex items-center gap-4 p-4 rounded-lg bg-card/50 border border-secondary/30 relative overflow-hidden group"
+									whileHover={{ x: 6 }}
 								>
-									<div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+									<div className="absolute inset-0 bg-linear-to-r from-secondary/0 via-secondary/10 to-secondary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+									<div className="w-10 h-10 rounded-lg bg-linear-to-br from-secondary/20 to-accent/20 flex items-center justify-center relative z-10">
 										<MapPin className="h-5 w-5 text-primary" />
 									</div>
-									<div>
+									<div className="relative z-10">
 										<p className="font-medium text-sm">Location</p>
 										<p className="text-xs text-muted-foreground">
 											{personalInfo.location}
@@ -82,7 +84,7 @@ export function Contact() {
 									href={personalInfo.social.github}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="p-2.5 rounded-lg bg-card/50 border border-border/50 hover:border-primary/30 transition-all"
+									className="p-2.5 rounded-lg bg-card/50 border border-border hover:border-primary/30 transition-all"
 								>
 									<Github className="h-5 w-5" />
 								</a>
@@ -90,7 +92,7 @@ export function Contact() {
 									href={personalInfo.social.linkedin}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="p-2.5 rounded-lg bg-card/50 border border-border/50 hover:border-primary/30 transition-all"
+									className="p-2.5 rounded-lg bg-card/50 border border-border hover:border-primary/30 transition-all"
 								>
 									<Linkedin className="h-5 w-5" />
 								</a>
@@ -100,7 +102,7 @@ export function Contact() {
 
 					{/* Contact Form */}
 					<FadeIn direction="right">
-						<Card className="bg-card/50 backdrop-blur-sm border-border/50">
+						<Card className="bg-card/50 backdrop-blur-sm border-border">
 							<CardContent className="p-6">
 								<form
 									onSubmit={handleSubmit}

@@ -23,7 +23,7 @@ const highlights = [
 	},
 	{
 		icon: Users,
-		title: "Team Lead",
+		title: "Tech Lead",
 		description: "Jira, Stakeholders, Demos",
 	},
 	{
@@ -53,14 +53,36 @@ export function About() {
 								{personalInfo.role}
 							</p>
 							<div className="flex flex-wrap gap-2">
-								{personalInfo.subtitle.split(" • ").map((tag) => (
-									<span
-										key={tag}
-										className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium border border-primary/20"
-									>
-										{tag}
-									</span>
-								))}
+								{personalInfo.subtitle.split(" • ").map((tag, idx) => {
+									const colors = [
+										{
+											bg: "bg-primary/10",
+											text: "text-primary",
+											border: "border-primary/30",
+										},
+										{
+											bg: "bg-secondary/10",
+											text: "text-primary",
+											border: "border-secondary/30",
+										},
+										{
+											bg: "bg-accent/10",
+											text: "text-text",
+											border: "border-accent/30",
+										},
+									];
+									const color = colors[idx % colors.length];
+									return (
+										<motion.span
+											key={tag}
+											className={`px-3 py-1 ${color.bg} ${color.text} rounded-full text-sm font-medium border ${color.border}`}
+											whileHover={{ scale: 1.1, y: -2 }}
+											transition={{ duration: 0.2 }}
+										>
+											{tag}
+										</motion.span>
+									);
+								})}
 							</div>
 						</div>
 					</FadeIn>
@@ -69,12 +91,13 @@ export function About() {
 						{highlights.map((item) => (
 							<StaggerItem key={item.title}>
 								<motion.div
-									whileHover={{ y: -4, scale: 1.02 }}
+									whileHover={{ scale: 1.02 }}
 									transition={{ duration: 0.2 }}
+									className="relative group"
 								>
-									<Card className="h-full bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/30 transition-all">
+									<Card className="h-full bg-card/90 backdrop-blur-sm border-border relative">
 										<CardContent className="p-5">
-											<div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
+											<div className="w-10 h-10 rounded-lg bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center mb-3">
 												<item.icon className="h-5 w-5 text-primary" />
 											</div>
 											<h4 className="font-semibold text-sm mb-1">

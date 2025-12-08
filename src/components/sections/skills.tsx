@@ -45,11 +45,15 @@ function SkillCard({ title, skills, icon }: SkillCardProps) {
 	const IconComponent = iconMap[icon] || Layout;
 
 	return (
-		<motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
-			<Card className="min-h-52 h-full bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/30 transition-all">
+		<motion.div
+			whileHover={{ y: -4 }}
+			transition={{ duration: 0.2 }}
+			className="relative group"
+		>
+			<Card className="min-h-52 h-full bg-card/90 backdrop-blur-sm border-border relative">
 				<CardHeader className="pb-3">
 					<div className="flex items-center gap-3">
-						<div className="w-8 h-8 rounded-md bg-primary/10 flex items-center justify-center">
+						<div className="w-8 h-8 rounded-md bg-linear-to-br from-primary/20 to-secondary/20 flex items-center justify-center">
 							<IconComponent className="h-4 w-4 text-primary" />
 						</div>
 						<CardTitle className="text-sm font-medium">{title}</CardTitle>
@@ -57,15 +61,18 @@ function SkillCard({ title, skills, icon }: SkillCardProps) {
 				</CardHeader>
 				<CardContent className="pt-0">
 					<div className="flex flex-wrap gap-1.5">
-						{skills.map((skill) => (
-							<Badge
-								key={skill.name}
-								variant="secondary"
-								className="text-xs bg-secondary/50 hover:bg-secondary font-normal"
-							>
-								{skill.name}
-							</Badge>
-						))}
+						{skills.map((skill, idx) => {
+							const colors = ["bg-primary/10 text-primary border-primary/20"];
+							return (
+								<Badge
+									key={skill.name}
+									variant="outline"
+									className={`text-xs ${colors[idx % colors.length]}`}
+								>
+									{skill.name}
+								</Badge>
+							);
+						})}
 					</div>
 				</CardContent>
 			</Card>
@@ -75,7 +82,7 @@ function SkillCard({ title, skills, icon }: SkillCardProps) {
 
 export function Skills() {
 	return (
-		<section id="skills" className="py-20 lg:py-28 bg-secondary/20">
+		<section id="skills" className="py-20 lg:py-28 bg-accent/20">
 			<div className="container mx-auto px-4 sm:px-6 lg:px-8">
 				<FadeIn>
 					<div className="text-center mb-12">

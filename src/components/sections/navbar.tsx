@@ -43,11 +43,11 @@ export function Navbar() {
 			className={cn(
 				"fixed top-0 left-0 right-0 z-50 transition-all duration-300",
 				isScrolled
-					? "bg-background/80 backdrop-blur-xl border-b border-border/50"
+					? "bg-background/80 backdrop-blur-xl border-b border-border"
 					: "bg-transparent",
 			)}
 		>
-			<nav className="container mx-auto px-4 sm:px-6 lg:px-8 bg-background">
+			<nav className="container mx-auto px-4 sm:px-6 lg:px-8 ">
 				<div className="flex h-16 items-center justify-between">
 					<motion.a
 						href="#"
@@ -55,13 +55,12 @@ export function Navbar() {
 							e.preventDefault();
 							window.scrollTo({ top: 0, behavior: "smooth" });
 						}}
-						className="text-lg font-mono font-semibold text-primary hover:opacity-80 transition-opacity"
-						whileHover={{ scale: 1.02 }}
+						className="text-lg font-mono font-bold text-transparent bg-clip-text bg-linear-to-r from-primary via-secondary to-accent hover:opacity-80 transition-opacity"
+						whileHover={{ scale: 1.05 }}
 						whileTap={{ scale: 0.98 }}
 					>
 						{"<Dev/>"}
-					</motion.a>
-
+					</motion.a>{" "}
 					{/* Desktop Navigation */}
 					<div className="hidden md:flex items-center gap-1">
 						{navLinks.map((link, index) => (
@@ -79,7 +78,6 @@ export function Navbar() {
 							</motion.button>
 						))}
 					</div>
-
 					{/* Mobile Menu Button */}
 					<Button
 						variant="ghost"
